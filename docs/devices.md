@@ -16,7 +16,7 @@ Run `tests/rest-api/run.sh` with C++17 to exercise the counter and printer handl
 
 ## Optional HTTP printing
 
-USB Print Bridge, Brother QL USB, P-touch CUBE, HL-1110, HP LaserJet P2015, Epson TM-T20II, TSC TTP-244 Pro and Zebra ZP450 can receive printer-ready jobs from a web app without a desktop printing service. The new port is closed by default. Existing RAW, text, LPR and IPP services keep their own settings.
+USB Print Bridge, Brother QL USB, P-touch CUBE, HL-1110, HP LaserJet P2015, Samsung ML-1640, Epson TM-T20II, TSC TTP-244 Pro and Zebra ZP450 can receive printer-ready jobs from a web app without a desktop printing service. The new port is closed by default. Existing RAW, text, LPR and IPP services keep their own settings.
 
 1. Connect the powered printer to the Gate. Join the Gate’s setup Wi-Fi and open [Printer network](http://192.168.4.1/network).
 2. Under **HTTP printing**, enter one exact web app origin, including its non-default port if applicable. Use HTTPS or a local development origin such as `http://localhost:3000`. Leave it blank for clients that omit the Origin header, such as curl.
@@ -93,9 +93,11 @@ For a bench check, try a wrong password, retry with the correct password, and po
 
 ## Receipt, shipping and office printers
 
-These profiles share the USB transport and RAW TCP port 9100. Each Gate lists its reference project, media, driver setup and a downloadable test job. Hardware validation with the OpenGate build is pending.
+These profiles share the USB transport and RAW TCP port 9100. See each Gate for driver setup, media and available test jobs. Hardware validation with the OpenGate build is pending.
 
 **Home Wi-Fi and discovery.** Join the Gate access point and open `http://192.168.4.1/network`. Enter a 2.4 GHz network name and password. The ESP saves credentials after association. The page shows its unique `.local` name and LAN address. From that LAN, discover the RAW print queue through Bonjour or add port 9100 manually. Rejoin the Gate access point to change or forget the saved Wi-Fi. The HTTP status page shows basic paper and error flags when the printer implements USB Printer Class status. `/printer-id` exposes its IEEE 1284 identification string when available. [CUPS network printing](https://www.cups.org/doc/network) · [USB Printer Class](https://www.usb.org/sites/default/files/usbprint11a021811.pdf)
+
+**[Samsung ML-1640](../gates/samsung-ml1640/gate.json).** The setup network `OpenGate-ML1640` uses a new password on each boot. Open the UART monitor at 115200 baud and press RESET to read it. Keep this line private. When upgrading from 0.1.x, configure Wi-Fi again and update the printer queue to use the address shown on `/network`. The previous multipart upload has been replaced by [optional HTTP printing](#optional-http-printing).
 
 **AirPrint and IPP Everywhere on the HP LaserJet P2015.** Flash USB Print Bridge 0.5.0 or HP LaserJet P2015 0.4.0. Connect the powered printer to native USB. With the iPhone on the same local Wi-Fi, open a document and choose **Share → Print → Printer → HP LaserJet P2015**. The Gate publishes the Apple `_universal` and PWG `_print` subtypes of `_ipp._tcp` when it claims USB device `03f0:3817`. Unplugging the printer withdraws its queue and closes port 631. Other USB printers on the generic bridge use RAW or LPR. The dedicated P2015 Gate also offers its printer profile for manual configuration.
 
@@ -108,6 +110,7 @@ Run `tests/p2015/run.sh` with C++17, Python 3 and libcups to check the IPP job l
 | Zebra ZP450 | Submit ZPL, use the UPS Zebra driver or type one line for a 4 × 6 inch label in the browser. | [mckinlk/esp32-zp450-print-server](https://github.com/mckinlk/esp32-zp450-print-server) |
 | Epson TM-T20II | Type a plain ASCII receipt into the browser for feed and cut, or send an ESC/POS job. Select USB Printer Class on the printer. | [itelmex/USB_PRINTING_WITH_ESP32S3](https://github.com/itelmex/USB_PRINTING_WITH_ESP32S3) |
 | HP LaserJet P2015 | Use IPP with PWG Raster or URF, or select a generic PCL 5e or PostScript driver for RAW TCP. | [WARMW00D/ESP32-S3-PrintServer](https://github.com/WARMW00D/ESP32-S3-PrintServer) |
+| Samsung ML-1640 | Choose the ML-1640 driver in CUPS or Windows. Send the resulting SPL2 (QPDL) job over RAW TCP or keyed HTTP. | [OpenPrinting/SpliX](https://github.com/OpenPrinting/splix) |
 | TSC TTP-244 Pro | Type one line for 50 × 25 mm stock with a 3 mm gap or send a TSPL job prepared for your media. | [arslansadiq87/print-server-esp32-s3](https://github.com/arslansadiq87/print-server-esp32-s3) |
 
 ## P-touch CUBE and USB barcode scanners

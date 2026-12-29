@@ -45,7 +45,9 @@ test("driverless printing depends on the connected model", () => {
     assert.ok(services("hp-laserjet-p2015").some(t => t.label === label && !t.qualifier));
     assert.match(services("usb-print-bridge").find(t => t.label === label).qualifier, /P2015/);
     assert.ok(!services("brother-hl1110").some(t => t.label === label));
+    assert.ok(!services("samsung-ml1640").some(t => t.label === label));
   }
+  assert.ok(services("samsung-ml1640").some(t => t.label === "RAW" && t.description.includes("SPL2")));
 });
 
 test("a setup portal is distinct from a web app", () => {
