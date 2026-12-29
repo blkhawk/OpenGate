@@ -29,7 +29,7 @@ void begin(const Driver &d) { driver = d; }
 bool reading() { return false; }
 bool writing() { return false; }
 void read() {}
-void control(uint8_t type, uint8_t request, uint16_t value, uint16_t index, const uint8_t *, uint8_t) {
+void control(uint8_t type, uint8_t request, uint16_t value, uint16_t index, const uint8_t *, uint16_t) {
   assert(type == 0x40);
   if (controls == 1) assert(request == 0x9a && value == 0x1312 && index == 0xcc83);
   ++controls;
